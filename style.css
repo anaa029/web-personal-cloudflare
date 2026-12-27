@@ -1,0 +1,1288 @@
+/* ==========================================================================
+   Página Web Personal — Rediseño visual
+   Inspirado en estética cálida orgánica: lienzo avena/arena, paneles oscuros
+   espresso-obsidiana con brillo ambiental terracota-rosado, tipografía
+   geométrica limpia, tarjetas muy redondeadas y píldoras táctiles.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap');
+
+:root {
+  /* Paleta — Tema claro (Avena cálida + Obsidiana + Terracota rosado) */
+  --bg: #edeae3;
+  --bg-subtle: #e4dfd6;
+  --surface: #faf8f5;
+  --surface-hover: #ffffff;
+  --surface-tint: #f3eee7;
+
+  /* Superficies oscuras de acento (tarjetas destacadas / dock) */
+  --obsidian: #181412;
+  --obsidian-soft: #241e1b;
+  --obsidian-pill: rgba(255, 250, 246, 0.09);
+  --obsidian-pill-hover: rgba(255, 250, 246, 0.15);
+  --obsidian-border: rgba(255, 244, 238, 0.1);
+  --obsidian-ink: #f6f2ed;
+  --obsidian-muted: #b3a79e;
+
+  /* Tintas sobre fondo claro */
+  --ink: #191513;
+  --ink-secondary: #5f5851;
+  --ink-muted: #887f76;
+
+  /* Acento principal terracota-rosado */
+  --accent: #e19a87;
+  --accent-deep: #b86a56;
+  --accent-hover: #d88a75;
+  --accent-soft: rgba(225, 154, 135, 0.22);
+  --accent-surface: linear-gradient(155deg, #eab0a0 0%, #df9480 100%);
+  --accent-ink: #191513;
+
+  /* Bordes y sombras suaves difusas */
+  --border: rgba(25, 21, 19, 0.07);
+  --border-strong: rgba(25, 21, 19, 0.14);
+  --shadow-sm: 0 2px 6px rgba(28, 21, 16, 0.03), 0 10px 26px rgba(28, 21, 16, 0.05);
+  --shadow-md: 0 6px 16px rgba(28, 21, 16, 0.05), 0 22px 44px rgba(28, 21, 16, 0.08);
+  --shadow-dark: 0 10px 28px rgba(18, 13, 10, 0.16), 0 28px 60px rgba(18, 13, 10, 0.18);
+  --header-bg: rgba(237, 234, 227, 0.82);
+
+  /* Tipografía geométrica suave */
+  --font-display: 'Outfit', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Espaciado y radios amplios */
+  --container-max: 1100px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section-py: clamp(4.5rem, 8.5vw, 6.75rem);
+  --radius-sm: 14px;
+  --radius-md: 22px;
+  --radius-lg: 30px;
+  --radius-xl: 36px;
+  --radius-pill: 999px;
+
+  /* Transiciones */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 190ms var(--ease-out);
+  --t-base: 300ms var(--ease-out);
+  --t-slow: 560ms var(--ease-out);
+}
+
+[data-theme="dark"] {
+  --bg: #120f0e;
+  --bg-subtle: #1d1816;
+  --surface: #1a1614;
+  --surface-hover: #221d1a;
+  --surface-tint: #251f1c;
+
+  --obsidian: #221c19;
+  --obsidian-soft: #2b2420;
+  --obsidian-pill: rgba(255, 248, 242, 0.08);
+  --obsidian-pill-hover: rgba(255, 248, 242, 0.14);
+  --obsidian-border: rgba(255, 242, 234, 0.11);
+  --obsidian-ink: #f6f1ec;
+  --obsidian-muted: #aa9e95;
+
+  --ink: #f6f1ec;
+  --ink-secondary: #b7aca3;
+  --ink-muted: #8c8078;
+
+  --accent: #e59f8c;
+  --accent-deep: #eba998;
+  --accent-hover: #f0b1a0;
+  --accent-soft: rgba(229, 159, 140, 0.16);
+  --accent-surface: linear-gradient(155deg, #d8927f 0%, #c67a66 100%);
+  --accent-ink: #161210;
+
+  --border: rgba(255, 244, 236, 0.08);
+  --border-strong: rgba(255, 244, 236, 0.16);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3), 0 12px 28px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.38), 0 24px 48px rgba(0, 0, 0, 0.34);
+  --shadow-dark: 0 12px 32px rgba(0, 0, 0, 0.45), 0 30px 64px rgba(0, 0, 0, 0.4);
+  --header-bg: rgba(18, 15, 14, 0.82);
+}
+
+/* ---------- Reset y base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 75% 45% at 80% -5%, rgba(225, 154, 135, 0.16), transparent 62%),
+    radial-gradient(ellipse 65% 45% at 12% 30%, rgba(255, 252, 247, 0.45), transparent 60%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--t-base), color var(--t-base);
+}
+
+[data-theme="dark"] body {
+  background-image:
+    radial-gradient(ellipse 75% 45% at 80% -5%, rgba(225, 154, 135, 0.14), transparent 60%),
+    radial-gradient(ellipse 55% 40% at 10% 35%, rgba(168, 108, 90, 0.08), transparent 65%);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-deep);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  background: var(--obsidian);
+  color: var(--obsidian-ink);
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Contenedor y secciones ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section-py);
+  position: relative;
+}
+
+.section + .section {
+  border-top: 1px solid var(--border);
+}
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: clamp(2.25rem, 5vw, 3.25rem);
+  max-width: 42rem;
+}
+
+.section-header--split {
+  max-width: none;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.section-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2rem, 3.8vw, 2.9rem);
+  line-height: 1.12;
+  letter-spacing: -0.028em;
+  color: var(--ink);
+}
+
+.section-subtitle {
+  color: var(--ink-secondary);
+  font-size: 1.04rem;
+  line-height: 1.6;
+  max-width: 39rem;
+}
+
+/* ---------- Header y navegación estilo dock flotante ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--header-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--t-base), background-color var(--t-base), box-shadow var(--t-base);
+}
+
+.site-header.is-scrolled {
+  border-bottom-color: var(--border);
+  box-shadow: 0 6px 24px rgba(24, 18, 14, 0.05);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: 5rem;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.06em;
+  color: var(--ink);
+}
+
+.brand-dot {
+  color: var(--accent-deep);
+}
+
+/* Barra de navegación inspirada en el dock oscuro con píldora activa blanca */
+.nav-desktop {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.35rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--obsidian);
+  border: 1px solid var(--obsidian-border);
+  box-shadow: 0 8px 22px rgba(20, 15, 12, 0.14);
+}
+
+.nav-link {
+  padding: 0.5rem 1.05rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--obsidian-muted);
+  border-radius: var(--radius-pill);
+  transition: color var(--t-fast), background-color var(--t-fast), transform var(--t-fast);
+}
+
+.nav-link:hover {
+  color: var(--obsidian-ink);
+  background-color: var(--obsidian-pill);
+}
+
+.nav-link.is-active {
+  background-color: #faf8f5;
+  color: #181412;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  transition: color var(--t-fast), border-color var(--t-fast), background-color var(--t-fast), transform var(--t-fast), box-shadow var(--t-fast);
+}
+
+.icon-btn:hover {
+  background-color: var(--surface-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.icon-btn svg {
+  width: 1.12rem;
+  height: 1.12rem;
+}
+
+.theme-icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] .theme-icon-sun {
+  display: block;
+}
+
+[data-theme="dark"] .theme-icon-moon {
+  display: none;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+/* Menú móvil */
+.mobile-nav {
+  display: none;
+  padding: 0 var(--gutter) 1.25rem;
+}
+
+.mobile-nav.is-open {
+  display: block;
+}
+
+.mobile-nav-list {
+  display: flex;
+  flex-direction: column;
+  padding: 0.65rem;
+  gap: 0.3rem;
+  border-radius: var(--radius-md);
+  background-color: var(--obsidian);
+  border: 1px solid var(--obsidian-border);
+  box-shadow: var(--shadow-dark);
+}
+
+.mobile-nav-link {
+  display: block;
+  padding: 0.85rem 1.1rem;
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--obsidian-muted);
+  border-radius: var(--radius-pill);
+  transition: background-color var(--t-fast), color var(--t-fast);
+}
+
+.mobile-nav-link:hover {
+  background-color: var(--obsidian-pill);
+  color: var(--obsidian-ink);
+}
+
+.mobile-nav-link.is-active {
+  background-color: #faf8f5;
+  color: #181412;
+  font-weight: 600;
+}
+
+/* ---------- Hero / Sección principal ---------- */
+.hero {
+  padding-block: clamp(3.5rem, 8vw, 6.25rem) clamp(4rem, 8vw, 6rem);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.86fr);
+  gap: clamp(2rem, 5vw, 3.75rem);
+  align-items: center;
+}
+
+.hero-kicker {
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink-secondary);
+  margin-bottom: 0.85rem;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(3rem, 6.5vw, 4.9rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  margin-bottom: 1.35rem;
+}
+
+.hero-lead {
+  font-size: clamp(1.08rem, 1.9vw, 1.28rem);
+  line-height: 1.58;
+  color: var(--ink-secondary);
+  max-width: 34rem;
+  margin-bottom: 2.25rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 2.4rem;
+}
+
+/* Botones estilo píldora oscura con círculo terracota-rosado */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  min-height: 3.45rem;
+  padding: 0.5rem 1.5rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.94rem;
+  font-weight: 500;
+  line-height: 1;
+  transition: background-color var(--t-fast), color var(--t-fast), border-color var(--t-fast), transform var(--t-fast), box-shadow var(--t-fast);
+}
+
+.btn-primary {
+  background-color: var(--obsidian);
+  color: var(--obsidian-ink);
+  padding: 0.45rem 0.5rem 0.45rem 1.55rem;
+  box-shadow: 0 10px 24px rgba(24, 18, 14, 0.16);
+}
+
+.btn-primary svg {
+  width: 2.45rem;
+  height: 2.45rem;
+  padding: 0.62rem;
+  border-radius: 50%;
+  background-color: var(--accent);
+  color: #191513;
+  flex-shrink: 0;
+  transition: transform var(--t-fast), background-color var(--t-fast);
+}
+
+.btn-primary:hover {
+  background-color: #241e1b;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(24, 18, 14, 0.22);
+}
+
+.btn-primary:hover svg {
+  transform: translateX(2px) scale(1.03);
+  background-color: #ebb0a0;
+}
+
+[data-theme="dark"] .btn-primary {
+  background-color: #faf8f5;
+  color: #181412;
+  font-weight: 600;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .btn-primary:hover {
+  background-color: #ffffff;
+}
+
+.btn-secondary {
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  padding-inline: 1.65rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary:hover {
+  background-color: var(--surface-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Redes sociales en Hero */
+.hero-socials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.social-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.62rem 1.05rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  box-shadow: var(--shadow-sm);
+  transition: color var(--t-fast), border-color var(--t-fast), background-color var(--t-fast), transform var(--t-fast), box-shadow var(--t-fast);
+}
+
+.social-pill svg {
+  width: 0.98rem;
+  height: 0.98rem;
+  flex-shrink: 0;
+  color: var(--ink);
+  transition: color var(--t-fast);
+}
+
+.social-pill:hover {
+  color: var(--ink);
+  background-color: var(--surface-hover);
+  border-color: rgba(225, 154, 135, 0.55);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.social-pill:hover svg {
+  color: var(--accent-deep);
+}
+
+/* Tarjeta lateral Hero — Panel oscuro obsidiana con resplandor cálido terracota */
+.hero-aside {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 86% 14%, rgba(225, 154, 135, 0.32) 0%, rgba(196, 122, 102, 0.1) 36%, transparent 64%),
+    linear-gradient(160deg, #231c19 0%, #171311 58%, #120f0d 100%);
+  border: 1px solid rgba(255, 240, 232, 0.1);
+  border-radius: var(--radius-xl);
+  padding: clamp(1.85rem, 3.2vw, 2.4rem);
+  box-shadow: var(--shadow-dark), inset 0 1px 0 rgba(255, 240, 232, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  color: var(--obsidian-ink);
+}
+
+/* Aros escultóricos sutiles inspirados en la esfera estriada */
+.hero-aside::before {
+  content: '';
+  position: absolute;
+  top: -4.5rem;
+  right: -4.5rem;
+  width: 14.5rem;
+  height: 14.5rem;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle at 42% 42%,
+    rgba(229, 159, 140, 0.18) 0 1px,
+    transparent 1px 9px
+  );
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.85) 15%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.85) 15%, transparent 72%);
+  pointer-events: none;
+}
+
+.hero-aside-item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.hero-aside-item + .hero-aside-item {
+  padding-top: 1.35rem;
+  border-top: 1px solid rgba(255, 244, 236, 0.1);
+}
+
+.aside-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.aside-value {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #faf6f1;
+}
+
+.aside-note {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--obsidian-muted);
+}
+
+/* ---------- Sección Sobre mí ---------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 3.75rem);
+  align-items: start;
+}
+
+.about-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  font-size: 1.05rem;
+  color: var(--ink-secondary);
+}
+
+.about-copy strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.about-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.75rem, 3.2vw, 2.4rem);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1.65rem;
+}
+
+.about-card-title {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.principles-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.principles-list li {
+  display: grid;
+  grid-template-columns: 2.35rem 1fr;
+  gap: 0.95rem;
+  align-items: start;
+}
+
+.principle-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 50%;
+  background-color: var(--obsidian);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.principle-text {
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  padding-top: 0.1rem;
+}
+
+.principle-text strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.skills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--border);
+}
+
+.skill-tag {
+  font-size: 0.81rem;
+  font-weight: 500;
+  padding: 0.42rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg);
+  color: var(--ink-secondary);
+  border: 1px solid var(--border);
+}
+
+/* ---------- Sección Servicios (trío estilo Quick Actions) ---------- */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.service-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.75rem, 3vw, 2.2rem);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  transition: transform var(--t-base), box-shadow var(--t-base), border-color var(--t-base), background-color var(--t-base);
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.service-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.service-title {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.022em;
+  color: var(--ink);
+}
+
+.service-desc {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  flex-grow: 1;
+}
+
+.service-meta {
+  padding-top: 1.05rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+/* Primera tarjeta destacada en terracota-rosado cálido (como "Urgent support") */
+.service-card:first-child {
+  background: var(--accent-surface);
+  border-color: rgba(25, 21, 19, 0.06);
+  color: #191513;
+  box-shadow: 0 12px 32px rgba(196, 114, 92, 0.24);
+}
+
+.service-card:first-child:hover {
+  box-shadow: 0 18px 40px rgba(196, 114, 92, 0.3);
+}
+
+.service-card:first-child .service-index {
+  background-color: #181412;
+  color: #f6f1ec;
+}
+
+.service-card:first-child .service-title {
+  color: #191513;
+}
+
+.service-card:first-child .service-desc {
+  color: rgba(25, 21, 19, 0.78);
+}
+
+.service-card:first-child .service-meta {
+  border-top-color: rgba(25, 21, 19, 0.14);
+  color: rgba(25, 21, 19, 0.72);
+}
+
+/* ---------- Sección Proyectos ---------- */
+.filter-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding: 0.35rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+
+.filter-btn {
+  padding: 0.52rem 1.15rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  background-color: transparent;
+  transition: color var(--t-fast), background-color var(--t-fast), box-shadow var(--t-fast);
+}
+
+.filter-btn:hover {
+  color: var(--ink);
+}
+
+.filter-btn.is-active {
+  background-color: var(--obsidian);
+  color: var(--obsidian-ink);
+  box-shadow: 0 4px 12px rgba(24, 18, 14, 0.16);
+}
+
+[data-theme="dark"] .filter-btn.is-active {
+  background-color: #faf8f5;
+  color: #181412;
+  font-weight: 600;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.45rem;
+}
+
+.project-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.75rem, 3.2vw, 2.3rem);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  transition: transform var(--t-base), box-shadow var(--t-base), border-color var(--t-base), opacity var(--t-base);
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(225, 154, 135, 0.45);
+}
+
+.project-card.is-hidden {
+  display: none;
+}
+
+.project-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.project-category {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.78rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-soft);
+  color: var(--accent-deep);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+}
+
+.project-title {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.project-desc {
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+  flex-grow: 1;
+}
+
+.project-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--border);
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.project-tag {
+  font-size: 0.79rem;
+  padding: 0.34rem 0.78rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg);
+  color: var(--ink-secondary);
+  font-weight: 500;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.project-link svg {
+  width: 2.15rem;
+  height: 2.15rem;
+  padding: 0.52rem;
+  border-radius: 50%;
+  background-color: var(--bg);
+  color: var(--ink);
+  transition: transform var(--t-fast), background-color var(--t-fast), color var(--t-fast);
+}
+
+.project-card:hover .project-link svg {
+  background-color: var(--obsidian);
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+
+/* ---------- Sección Contacto — Panel oscuro escultórico ---------- */
+.contact-box {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 14% 12%, rgba(225, 154, 135, 0.26) 0%, rgba(184, 106, 86, 0.08) 38%, transparent 65%),
+    linear-gradient(148deg, #211b18 0%, #161210 62%, #120f0d 100%);
+  border: 1px solid rgba(255, 240, 232, 0.1);
+  border-radius: var(--radius-xl);
+  padding: clamp(2.1rem, 5vw, 3.75rem);
+  box-shadow: var(--shadow-dark), inset 0 1px 0 rgba(255, 240, 232, 0.12);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+  color: var(--obsidian-ink);
+}
+
+.contact-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contact-box .section-eyebrow {
+  color: var(--accent);
+}
+
+.contact-box .section-title {
+  color: #faf6f1;
+}
+
+.contact-box .section-subtitle {
+  color: var(--obsidian-muted);
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 0.65rem;
+}
+
+/* Botón primario dentro del panel oscuro: píldora crema con círculo terracota */
+.contact-box .btn-primary {
+  background-color: #faf8f5;
+  color: #181412;
+  font-weight: 600;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+}
+
+.contact-box .btn-primary:hover {
+  background-color: #ffffff;
+}
+
+.contact-box .btn-primary svg {
+  background-color: var(--accent);
+  color: #181412;
+}
+
+/* Botón secundario dentro del panel oscuro: píldora ahumada ("Scan body") */
+.contact-box .btn-secondary {
+  background-color: var(--obsidian-pill);
+  color: #f5f0ea;
+  border-color: rgba(255, 244, 236, 0.14);
+  box-shadow: none;
+}
+
+.contact-box .btn-secondary:hover {
+  background-color: var(--obsidian-pill-hover);
+  border-color: rgba(255, 244, 236, 0.24);
+  box-shadow: none;
+}
+
+.copy-feedback {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--accent);
+  min-height: 1.3em;
+}
+
+.social-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.social-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1.1rem 1.2rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 244, 236, 0.1);
+  background-color: rgba(255, 248, 242, 0.06);
+  color: #f6f1ec;
+  transition: transform var(--t-fast), border-color var(--t-fast), background-color var(--t-fast);
+}
+
+.social-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(225, 154, 135, 0.48);
+  background-color: rgba(255, 248, 242, 0.11);
+}
+
+.social-card-left {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.social-card svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.social-card-name {
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: #faf6f1;
+  display: block;
+  line-height: 1.2;
+}
+
+.social-card-handle {
+  font-size: 0.78rem;
+  color: var(--obsidian-muted);
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.social-card .social-card-arrow {
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0.45rem;
+  border-radius: 50%;
+  background-color: rgba(255, 248, 242, 0.08);
+  color: var(--obsidian-muted);
+  transition: transform var(--t-fast), background-color var(--t-fast), color var(--t-fast);
+}
+
+.social-card:hover .social-card-arrow {
+  transform: translate(2px, -2px);
+  background-color: var(--accent);
+  color: #181412;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding-block: 2.25rem;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.back-to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  font-weight: 500;
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  transition: color var(--t-fast), transform var(--t-fast), border-color var(--t-fast);
+}
+
+.back-to-top:hover {
+  color: var(--accent-deep);
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.back-to-top svg {
+  width: 0.92rem;
+  height: 0.92rem;
+}
+
+/* ---------- Animaciones sutiles de aparición ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity var(--t-slow), transform var(--t-slow);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .hero-grid,
+  .about-grid,
+  .contact-box {
+    grid-template-columns: 1fr;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .nav-desktop {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .services-grid,
+  .projects-grid,
+  .social-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions,
+  .contact-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn,
+  .contact-actions .btn {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .hero-actions .btn-secondary,
+  .contact-actions .btn-secondary {
+    justify-content: center;
+  }
+
+  .filter-bar {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .filter-btn {
+    flex: 1 1 auto;
+    text-align: center;
+    padding-inline: 0.7rem;
+  }
+}
